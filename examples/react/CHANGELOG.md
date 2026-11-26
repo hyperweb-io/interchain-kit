@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.11.3](https://github.com/hyperweb-io/interchain-kit/compare/@interchain-kit/react-examples@0.11.2...@interchain-kit/react-examples@0.11.3) (2026-11-26)
+
+**Note:** Version bump only for package @interchain-kit/react-examples
+
 ## [0.11.2](https://github.com/hyperweb-io/interchain-kit/compare/@interchain-kit/react-examples@0.11.1...@interchain-kit/react-examples@0.11.2) (2026-10-23)
 
 **Note:** Version bump only for package @interchain-kit/react-examples
