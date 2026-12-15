@@ -55,6 +55,10 @@ export class WCWallet extends MultiChainWallet {
     this.options = wcWalletOptions;
   }
 
+  private get sessionStorageKey(): string {
+    return this.info.name === 'WalletConnect' ? 'wc-session' : `wc-session:${this.info.name}`;
+  }
+
   async init(): Promise<void> {
     // this.events.removeAllListeners()
 
@@ -70,7 +74,7 @@ export class WCWallet extends MultiChainWallet {
       }
     };
 
-    const savedStringifySession = localStorage.getItem('wc-session');
+    const savedStringifySession = localStorage.getItem(this.sessionStorageKey);
     const savedSession = savedStringifySession ? JSON.parse(savedStringifySession) : undefined;
 
 
@@ -189,7 +193,7 @@ export class WCWallet extends MultiChainWallet {
 
       this.onPairingUriCreated && this.onPairingUriCreated(null);
 
-      localStorage.setItem('wc-session', JSON.stringify(this.session));
+      localStorage.setItem(this.sessionStorageKey, JSON.stringify(this.session));
     } catch (error) {
       console.log('wc connect error', error);
       throw error;
@@ -202,7 +206,7 @@ export class WCWallet extends MultiChainWallet {
     this.session = null;
     if (this.provider?.session) {
       await this.provider.disconnect();
-      localStorage.removeItem('wc-session');
+      localStorage.removeItem(this.sessionStorageKey);
     }
 
     // this.provider.client.pairing.delete(this.pairingToConnect.topic, { code: 6000, message: 'user disconnect!!' })
@@ -349,7 +353,7 @@ export class WCWallet extends MultiChainWallet {
 
     this.provider.on('session_delete', (error: { message: string; code: number }) => {
       console.log('session_delete:', error);
-      localStorage.removeItem('wc-session');
+      localStorage.removeItem(this.sessionStorageKey);
 
       // Emit disconnect event to notify StatefulWallet
       this.events.emit('disconnect', '');

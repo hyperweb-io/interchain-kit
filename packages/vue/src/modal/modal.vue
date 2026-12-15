@@ -4,14 +4,16 @@
     <ConnectModalHead :title="title" :hasCloseButton="true" :hasBackButton="hasBack" @back="isList = true"
       :closeButtonProps="closeButtonProps" @close="close" />
     <ConnectModalWalletList v-if="isList" :wallets="wallets" @wallet-item-click="walletClick" />
-    <ConnectModalQrcode 
-      v-else-if="currentWallet?.info?.mode === 'wallet-connect' && pairingUri"
-      status="Done" 
-      :link="pairingUri"
-      description="Open App to connect" 
-      @onRefresh="onRefresh" 
-      :qrCodeSize="230" 
-    />
+    <template v-else-if="currentWallet?.info?.mode === 'wallet-connect' && pairingUri">
+      <a v-if="pairingLink" :href="pairingLink">Open in {{ currentWallet.info.prettyName }}</a>
+      <ConnectModalQrcode
+        status="Done"
+        :link="pairingUri"
+        description="Open App to connect"
+        @onRefresh="onRefresh"
+        :qrCodeSize="230"
+      />
+    </template>
     <!-- Connecting, Connected, Rejected -->
     <ConnectModalStatus 
       v-else 
@@ -34,7 +36,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { useCurrentWallet, useWalletManager, useAccount } from '../composables'
-import { WalletState } from '@interchain-kit/core';
+import { getWalletConnectPairingLink, WalletState } from '@interchain-kit/core';
 import {
   Modal,
   ConnectModalQrcode,
@@ -60,6 +62,12 @@ const walletState = computed(() => {
   return walletManager.value.getChainWalletState(walletName.value, chainName.value)?.walletState
 })
 const pairingUri = computed(() => walletManager.value.walletConnectQRCodeUri)
+const pairingLink = computed(() => {
+  const wallet = currentWallet.value?.info;
+  if (wallet && pairingUri.value) {
+    return getWalletConnectPairingLink(wallet, pairingUri.value, walletManager.value.getEnv().os);
+  }
+})
 const onRefresh = () => walletClick({ name: walletName.value })
 
 const wallets = computed(() => walletManager.value.wallets.map((w) => ({

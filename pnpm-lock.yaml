@@ -725,6 +725,17 @@ importers:
         version: 2.2.12(typescript@5.9.3)
     publishDirectory: dist
 
+  wallets/aria-mobile:
+    dependencies:
+      '@interchain-kit/core':
+        specifier: workspace:*
+        version: link:../../packages/core/dist
+    devDependencies:
+      makage:
+        specifier: ^0.1.12
+        version: 0.1.12
+    publishDirectory: dist
+
   wallets/backpack-extension:
     dependencies:
       '@interchain-kit/core':
