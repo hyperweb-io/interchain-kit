@@ -1,3 +1,13 @@
+import type { Wallet } from '../types';
+
+export function getWalletConnectPairingLink(wallet: Wallet, uri: string, os?: string): string | undefined {
+  const links = wallet.walletConnectLink;
+  if (!links || (os !== 'android' && os !== 'ios')) {
+    return undefined;
+  }
+  return links[os]?.replace('{wc-uri}', encodeURIComponent(uri));
+}
+
 const WALLET_CONNECT_PROJECT_ID = '15a12f05b38b78014b2bb06d77eecdc3'; // Replace with your actual project ID
 const WALLET_EXPLORER_API_URL = 'https://explorer-api.walletconnect.com/v3';
 
