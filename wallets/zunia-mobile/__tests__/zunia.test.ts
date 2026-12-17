@@ -26,7 +26,7 @@ describe('Zunia mobile', () => {
     for (const os of ['ios', 'android'] as const) {
       expect(uriParam(zuniaWalletConnectUrlFor(os, WC_URI))).toBe(WC_URI);
     }
-    expect(zuniaWalletConnectUrlFor('android', WC_URI)).toContain('package=com.zuniawallet.zunia_mobile');
+    expect(zuniaWalletConnectUrlFor('android', WC_URI)).toContain('package=com.zunialab.wallet');
     expect(zuniaWalletConnectUrlFor('ios', WC_URI).startsWith('zunia://wc?uri=')).toBe(true);
   });
 

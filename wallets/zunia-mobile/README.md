@@ -39,7 +39,7 @@ The proposal asks for the methods the app registers:
 
 Events: `accountsChanged`, `chainChanged`.
 
-On a phone, the pairing URI opens `zunia://wc?uri=<wc-uri>`. Android uses an intent for `com.zuniawallet.zunia_mobile`. On a desktop browser the same URI is the QR code.
+On a phone, the pairing URI opens `zunia://wc?uri=<wc-uri>`. Android uses an intent for `com.zunialab.wallet`. On a desktop browser the same URI is the QR code.
 
 `cosmos_getAccounts` keeps the algo the wallet returns, including `eth_secp256k1`.
 

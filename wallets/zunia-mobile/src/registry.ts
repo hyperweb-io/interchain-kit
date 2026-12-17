@@ -11,6 +11,16 @@ export const zuniaMobileInfo: Wallet = {
   description: 'Zunia on a phone, over WalletConnect.',
   downloads: [
     {
+      device: 'mobile',
+      os: 'android',
+      link: 'https://play.google.com/store/apps/details?id=com.zunialab.wallet',
+    },
+    {
+      device: 'mobile',
+      os: 'ios',
+      link: 'https://apps.apple.com/app/zunia-wallet/id6824444063',
+    },
+    {
       link: 'https://zunialab.com',
     },
   ],

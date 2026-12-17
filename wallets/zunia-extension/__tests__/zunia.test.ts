@@ -26,6 +26,22 @@ describe('Zunia extension', () => {
           link: 'https://chromewebstore.google.com/detail/zunia/ngokakoekdogobjmokipglbcclelgajk',
         }),
         expect.objectContaining({
+          browser: 'firefox',
+          link: 'https://addons.mozilla.org/firefox/addon/zunia-wallet/',
+        }),
+        expect.objectContaining({
+          browser: 'safari',
+          link: 'https://apps.apple.com/app/zunia/id6816604128?mt=12',
+        }),
+        expect.objectContaining({
+          os: 'android',
+          link: 'https://play.google.com/store/apps/details?id=com.zunialab.wallet',
+        }),
+        expect.objectContaining({
+          os: 'ios',
+          link: 'https://apps.apple.com/app/zunia-wallet/id6824444063',
+        }),
+        expect.objectContaining({
           link: 'https://zunialab.com',
         }),
       ])

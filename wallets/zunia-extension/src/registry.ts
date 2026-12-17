@@ -7,7 +7,7 @@ import { ICON } from './constant';
  * The app only treats a link as WalletConnect when the `uri` query is a `wc:` URI.
  * `zunia://wcV2?<wc-uri>` is ignored.
  */
-export const ZUNIA_ANDROID_PACKAGE = 'com.zuniawallet.zunia_mobile';
+export const ZUNIA_ANDROID_PACKAGE = 'com.zunialab.wallet';
 
 export const ZUNIA_WC_LINK = {
   android: `intent://wc?uri={wc-uri}#Intent;package=${ZUNIA_ANDROID_PACKAGE};scheme=zunia;end;`,
@@ -32,7 +32,22 @@ export const zuniaExtensionInfo: Wallet = {
     {
       device: 'desktop',
       browser: 'firefox',
-      link: 'https://addons.mozilla.org/en-US/firefox/addon/zunia-wallet/',
+      link: 'https://addons.mozilla.org/firefox/addon/zunia-wallet/',
+    },
+    {
+      device: 'desktop',
+      browser: 'safari',
+      link: 'https://apps.apple.com/app/zunia/id6816604128?mt=12',
+    },
+    {
+      device: 'mobile',
+      os: 'android',
+      link: 'https://play.google.com/store/apps/details?id=com.zunialab.wallet',
+    },
+    {
+      device: 'mobile',
+      os: 'ios',
+      link: 'https://apps.apple.com/app/zunia-wallet/id6824444063',
     },
     {
       link: 'https://zunialab.com',

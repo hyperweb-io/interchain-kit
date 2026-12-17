@@ -44,4 +44,4 @@ There is no Ethereum provider. Do not set an `eip155` chain on this wallet.
 
 ## Phone browser
 
-The mobile link is `zunia://wc?uri=<wc-uri>` (Android intent package `com.zuniawallet.zunia_mobile`). That is the URI the Zunia app pairs. For a desktop or in-app WalletConnect session, use `@interchain-kit/zunia-mobile`.
+The mobile link is `zunia://wc?uri=<wc-uri>` (Android intent package `com.zunialab.wallet`). That is the URI the Zunia app pairs. For a desktop or in-app WalletConnect session, use `@interchain-kit/zunia-mobile`.

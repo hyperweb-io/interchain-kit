@@ -1,7 +1,7 @@
 import { isAndroid, isIOS } from '@interchain-kit/core';
 
 /** Android application id from the Zunia mobile manifest. */
-export const ZUNIA_ANDROID_PACKAGE = 'com.zuniawallet.zunia_mobile';
+export const ZUNIA_ANDROID_PACKAGE = 'com.zunialab.wallet';
 
 /**
  * Methods the Zunia app registers for a Cosmos WalletConnect session.
