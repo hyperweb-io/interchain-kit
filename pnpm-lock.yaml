@@ -1080,6 +1080,17 @@ importers:
         version: 0.1.12
     publishDirectory: dist
 
+  wallets/spider-vault-extension:
+    dependencies:
+      '@interchain-kit/core':
+        specifier: workspace:*
+        version: link:../../packages/core/dist
+    devDependencies:
+      makage:
+        specifier: ^0.1.12
+        version: 0.1.12
+    publishDirectory: dist
+
   wallets/station-extension:
     dependencies:
       '@interchain-kit/core':
