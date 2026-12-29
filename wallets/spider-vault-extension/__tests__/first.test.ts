@@ -24,7 +24,7 @@ describe('Spider Vault extension', () => {
         }),
         expect.objectContaining({
           os: 'android',
-          link: 'https://luxaecosystem.xyz/download',
+          link: 'https://spidervault.app/get#mobile',
         }),
       ])
     );

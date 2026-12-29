@@ -27,10 +27,10 @@ export const spiderVaultExtensionInfo: Wallet = {
     {
       device: 'mobile',
       os: 'android',
-      link: 'https://luxaecosystem.xyz/download',
+      link: 'https://spidervault.app/get#mobile',
     },
     {
-      link: 'https://luxaecosystem.xyz/vault',
+      link: 'https://spidervault.app',
     },
   ],
 };

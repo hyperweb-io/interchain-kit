@@ -6,7 +6,7 @@
   "main": "index.js",
   "module": "esm/index.js",
   "types": "index.d.ts",
-  "homepage": "https://luxaecosystem.xyz/vault",
+  "homepage": "https://spidervault.app",
   "license": "MIT",
   "publishConfig": {
     "access": "public",
