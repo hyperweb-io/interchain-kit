@@ -137,6 +137,23 @@ describe('WCWallet multichain connect', () => {
     );
   });
 
+  it('isolates named wallet sessions from the generic WalletConnect session', async () => {
+    const genericSession = makeSession({ cosmos: { chains: ['cosmos:osmosis-1'] } });
+    localStorage.setItem('wc-session', JSON.stringify(genericSession));
+    const named = new WCWallet({
+      name: 'test-wallet',
+      prettyName: 'Test Wallet',
+      mode: 'wallet-connect',
+    });
+    named.setChainMap([makeChain('cosmoshub-4', 'cosmos')]);
+    await named.init();
+    expect(UniversalProvider.init).toHaveBeenLastCalledWith(
+      expect.objectContaining({ session: undefined })
+    );
+    await named.connect('cosmoshub-4');
+    expect(localStorage.getItem('wc-session:test-wallet')).not.toBeNull();
+    expect(localStorage.getItem('wc-session')).toBe(JSON.stringify(genericSession));
+  });
   it('should reuse session when all required chains are covered', async () => {
     wallet.provider.session = makeSession({
       cosmos: { chains: ['cosmos:cosmoshub-4'] },

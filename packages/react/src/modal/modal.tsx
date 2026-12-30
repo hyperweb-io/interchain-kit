@@ -1,4 +1,4 @@
-import { DownloadInfo, WalletState } from '@interchain-kit/core';
+import { DownloadInfo, getWalletConnectPairingLink, WalletState } from '@interchain-kit/core';
 import { ChainWalletState } from '@interchain-kit/store/types';
 import { WalletStore } from '@interchain-kit/store/wallet-manager/wallet-store';
 import {
@@ -224,18 +224,26 @@ export const WalletModalElement = ({
     if (
       currentWallet &&
       walletConnectQRCodeUri &&
-      currentWallet.info.name === 'WalletConnect'
+      currentWallet.info.mode === 'wallet-connect'
     ) {
+      const pairingLink = getWalletConnectPairingLink(
+        currentWallet.info,
+        walletConnectQRCodeUri,
+        getEnv().os,
+      );
       return {
         header: (
           <QRCodeHeader wallet={currentWallet} close={close} onBack={onBack} />
         ),
         content: (
-          <QRCodeContent
-            walletConnectQRCodeUri={walletConnectQRCodeUri}
-            errorMessage={errorMessage}
-            onReconnect={onReconnect}
-          />
+          <>
+            {pairingLink && <a href={pairingLink}>Open in {currentWallet.info.prettyName}</a>}
+            <QRCodeContent
+              walletConnectQRCodeUri={walletConnectQRCodeUri}
+              errorMessage={errorMessage}
+              onReconnect={onReconnect}
+            />
+          </>
         ),
       };
     }
